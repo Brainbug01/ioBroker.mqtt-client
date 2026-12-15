@@ -706,6 +706,10 @@ class MqttClient extends adapter_core_1.Adapter {
      */
     async useCredential(id) {
         await this.watchCredential(id);
+        if (this.adapterFinished) {
+            // unloaded while subscribing - reading the credential now would only log misleading errors
+            return false;
+        }
         try {
             const credential = await adapter_core_1.Credentials.getCredentials(this, id);
             if (typeof credential.values.login !== 'string' || typeof credential.values.password !== 'string') {
@@ -741,7 +745,7 @@ class MqttClient extends adapter_core_1.Adapter {
             this.unsubscribeCredential = unsubscribe;
         }
         catch (e) {
-            this.log.warn(`Cannot watch the credential "${id}", the instance does not restart when it changes: ${e.message.replace(/\.+$/, '')}`);
+            this.log.warn(`Cannot watch the credential "${id}", a change may not restart the instance: ${e.message.replace(/\.+$/, '')}`);
         }
     }
     /**
