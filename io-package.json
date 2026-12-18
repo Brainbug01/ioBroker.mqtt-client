@@ -163,7 +163,7 @@
     "preserveSettings": "custom",
     "dependencies": [
       {
-        "js-controller": ">=6.0.11"
+        "js-controller": ">=7.2.0"
       }
     ],
     "globalDependencies": [
