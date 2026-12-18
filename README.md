@@ -119,6 +119,7 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 ### **WORK IN PROGRESS**
 * (@Brainbug01) Added: user name and password can be selected from the central credential storage of the admin (`Settings` -> `Credentials`) (#611)
 * (@Brainbug01) Adapter requires admin >= 7.9.0 now (the first version with the credential storage)
+* (@Brainbug01) Adapter requires js-controller >= 7.2.0 now (the credential storage needs adapter-core >= 3.4.1; older js-controller versions pin adapter-core to an older version)
 
 ### 4.1.2 (2026-11-30)
 * (@GermanBluefox) Version 4.1.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)
